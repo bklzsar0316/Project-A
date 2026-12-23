@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
+  m_Name: "Visitor_9_Ya\u011Fmur"
+  m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
+  patientName: "Ya\u011Fmur"
+  patientIdentity: 0
+  creatureType: {fileID: 0}
+  disease: {fileID: 0}
+  patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
+  examinationDialogues:
+  - "Merhaba, bitki \xE7ay\u0131 var m\u0131?"
+  - "D\xFCn b\xFCt\xFCn g\xFCn \u015Fark\u0131 s\xF6yledim, bo\u011Faz\u0131m a\u011Fr\u0131yor."
+  - "Ak\u015Fam Kore \u015Fark\u0131lar\u0131yla dans edece\u011Fiz, ben de s\xF6yleyece\u011Fim."
+  treatmentDialogues: []
+  temperature: 36.8
+  baseBPM: 90
+  pulseIrregularity: 0.02
+  pulseRhythmType: 0
+  pupilMinScale: 0.4
+  pupilShrinkSpeed: 2
+  pupilExpandSpeed: 1.4
+  requestType: 1
+  requestedProduct: {fileID: 11400000, guid: 88b25265289a36a43bd175e2c858724d, type: 2}
+  requestSummary: "Bitki \xE7ay\u0131 istiyorum."
+  registryNote: "\u015Eark\u0131 s\xF6yl\xFCyor ve dans ediyor. En \xE7ok Koreli
+    \u015Fark\u0131c\u0131lar\u0131 dinliyor."
+  repeatLine: "Bitki \xE7ay\u0131 alacakt\u0131m."
+  waitingLine: "Olur ben \u015Fark\u0131 dinliyorum."
+  wrongProductLine: "Bu de\u011Fil ben bitki \xE7ay\u0131 istemi\u015Ftim."
+  correctDecision: 0
+  reward: 10
+  sanityPenalty: 5
+  helpResponse: "Te\u015Fekk\xFCr ederim, ak\u015Fam rahat s\xF6ylerim."
+  rejectResponse: "Tamam, ak\u015Fam sadece dans ederim."
+  bodyMesh: {fileID: 4300000, guid: c07098908916e3f4e88d4952a7e30964, type: 2}

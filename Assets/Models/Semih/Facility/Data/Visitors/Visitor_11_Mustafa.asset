@@ -10,35 +10,36 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
-  m_Name: Visitor_5_Selin
+  m_Name: Visitor_11_Mustafa
   m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
-  patientName: Selin
+  patientName: Mustafa
   patientIdentity: 0
   creatureType: {fileID: 0}
   disease: {fileID: 0}
   patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
   examinationDialogues:
-  - "Merhaba, telefonum a\xE7\u0131lm\u0131yor."
-  - "D\xFCn gece \u015Farja takt\u0131m, sabah a\xE7\u0131lmad\u0131."
-  - "Yar\u0131n s\u0131nav\u0131m var, notlar\u0131m i\xE7inde. Bakabilir misiniz?"
+  - Kahnka selam, mikrofonum bozuldu.
+  - "Abbi GTA 6 yani, GTA 6 yay\u0131n\u0131 yapaca\u011F\u0131m Discord'da."
+  - "Kahnka bu mikrofonlar\u0131n i\xE7inde m\u0131knat\u0131s var, biliyor muydun?"
   treatmentDialogues: []
-  temperature: 36.7
-  baseBPM: 84
-  pulseIrregularity: 0.03
+  temperature: 37
+  baseBPM: 86
+  pulseIrregularity: 0.02
   pulseRhythmType: 0
   pupilMinScale: 0.4
   pupilShrinkSpeed: 2
   pupilExpandSpeed: 1.4
   requestType: 2
   requestedProduct: {fileID: 0}
-  requestSummary: "Telefonum a\xE7\u0131lm\u0131yor."
-  registryNote: "\xDCniversite \xF6\u011Frencisi. Cihaz kayd\u0131 kendi ad\u0131na."
-  repeatLine: Telefonuma bakabilir misiniz?
+  requestSummary: "Abbi mikrofonum \xE7al\u0131\u015Fm\u0131yor."
+  registryNote: "Discord'da yay\u0131n yap\u0131yor. Her konuda bir \u015Feyler biliyor."
+  repeatLine: Abbi mikrofona bakabilir misin?
   waitingLine: 
   wrongProductLine: 
   correctDecision: 0
   reward: 10
   sanityPenalty: 5
-  helpResponse: "A\xE7\u0131ld\u0131, \xE7ok te\u015Fekk\xFCr ederim."
-  rejectResponse: "Tamam, ba\u015Fka birine soray\u0131m."
-  bodyMesh: {fileID: 4300000, guid: d28f00992803bdd42b226770bb539fd8, type: 2}
+  helpResponse: "Abbi \xE7al\u0131\u015Ft\u0131, GTA 6 yay\u0131n\u0131na sen de
+    gel."
+  rejectResponse: "Kahnka tamam, telefondan yay\u0131n a\xE7ar\u0131m."
+  bodyMesh: {fileID: 4300000, guid: 56fed1bff49e8fa438b17da1ceada9ba, type: 2}

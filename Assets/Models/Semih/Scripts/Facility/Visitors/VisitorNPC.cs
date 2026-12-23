@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -15,8 +16,13 @@ public class VisitorNPC : MonoBehaviour, IInteractable
     [SerializeField] private float bobHeight = 0.035f;
     [SerializeField] private float bobSpeed = 11f;
 
+    private static readonly List<VisitorNPC> ActiveVisitors = new List<VisitorNPC>();
+
     private VisitorFlowController _flow;
     private Vector3 _bodyPosition;
+
+    /// <summary>Sahnedeki butun ziyaretciler (gelen, bekleyen, giden). Otomatik kapi kullanir.</summary>
+    public static IReadOnlyList<VisitorNPC> Active => ActiveVisitors;
 
     public SO_VisitorData Data { get; private set; }
     public PatientSession Session { get; private set; }
@@ -24,6 +30,16 @@ public class VisitorNPC : MonoBehaviour, IInteractable
     private void Awake()
     {
         _bodyPosition = body.transform.localPosition;
+    }
+
+    private void OnEnable()
+    {
+        ActiveVisitors.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        ActiveVisitors.Remove(this);
     }
 
     public void Initialize(SO_VisitorData data, VisitorFlowController flow)

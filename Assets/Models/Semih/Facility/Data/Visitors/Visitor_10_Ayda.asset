@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
+  m_Name: Visitor_10_Ayda
+  m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
+  patientName: Ayda
+  patientIdentity: 0
+  creatureType: {fileID: 0}
+  disease: {fileID: 0}
+  patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
+  examinationDialogues:
+  - "Merhaba, \xE7izim tabletim kalemi g\xF6rm\xFCyor."
+  - "Bir oyun i\xE7in konsept \xE7iziyorum, yar\u0131na yeti\u015Fecek."
+  - "Tablet bozulunca ben de Balatro oynad\u0131m."
+  treatmentDialogues: []
+  temperature: 36.5
+  baseBPM: 74
+  pulseIrregularity: 0.02
+  pulseRhythmType: 0
+  pupilMinScale: 0.4
+  pupilShrinkSpeed: 2
+  pupilExpandSpeed: 1.4
+  requestType: 2
+  requestedProduct: {fileID: 0}
+  requestSummary: "\xC7izim tabletim kalemi g\xF6rm\xFCyor."
+  registryNote: "Konsept tasar\u0131mc\u0131s\u0131. \xC7izim kitaplar\u0131 okuyor,
+    komik \u015Feyler de \xE7iziyor."
+  repeatLine: Tabletime bakabilir misin?
+  waitingLine: 
+  wrongProductLine: 
+  correctDecision: 0
+  reward: 10
+  sanityPenalty: 5
+  helpResponse: "\xC7al\u0131\u015Ft\u0131, te\u015Fekk\xFCr ederim. Sana komik bir
+    \u015Fey \xE7izece\u011Fim."
+  rejectResponse: "Tamam, ben de defterime \xE7izerim."
+  bodyMesh: {fileID: 4300000, guid: 16348dc5f3c24f4448a2d760a198132a, type: 2}

@@ -10,35 +10,36 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
-  m_Name: Visitor_3_Nermin
+  m_Name: Visitor_3_Bora
   m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
-  patientName: Nermin
+  patientName: Bora
   patientIdentity: 0
   creatureType: {fileID: 0}
   disease: {fileID: 0}
   patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
   examinationDialogues:
-  - "Merhaba evlad\u0131m, m\xFCsait misin?"
-  - "K\u0131z\u0131m ge\xE7en ay ba\u015Fka \u015Fehre ta\u015F\u0131nd\u0131."
-  - "Evde yaln\u0131z\u0131m, biraz konu\u015Fmak istedim."
+  - "Selam protein bar var m\u0131 (z\xFCber olsun)"
+  - "Kahvalt\u0131 yapmad\u0131m genelde yapmam zaten "
+  - "Gece oyun yapacakt\u0131m, sabaha kadar kalgadar oynad\u0131m"
   treatmentDialogues: []
-  temperature: 36.5
-  baseBPM: 72
+  temperature: 36.6
+  baseBPM: 76
   pulseIrregularity: 0.03
   pulseRhythmType: 0
   pupilMinScale: 0.4
   pupilShrinkSpeed: 2
   pupilExpandSpeed: 1.4
-  requestType: 0
-  requestedProduct: {fileID: 0}
-  requestSummary: "Biraz dertle\u015Fmek istiyorum."
-  registryNote: "Emekli \xF6\u011Fretmen. K\u0131z\u0131 ge\xE7en ay ta\u015F\u0131nd\u0131."
-  repeatLine: "Vaktin varsa biraz konu\u015Fal\u0131m."
-  waitingLine: 
-  wrongProductLine: 
+  requestType: 1
+  requestedProduct: {fileID: 11400000, guid: 622555f925faf9d4dbc13b75a991b9f0, type: 2}
+  requestSummary: Protein bar almak istiyorum
+  registryNote: "Oyun yap\u0131mc\u0131s\u0131. Sabahlar\u0131 genelde kahvalt\u0131
+    yapmaz."
+  repeatLine: "\xC7ikolatal\u0131 protein bar alacakt\u0131m."
+  waitingLine: "Tamam, ben meme bak\u0131yorum."
+  wrongProductLine: "Bu de\u011Fil, ben protein bar istemi\u015Ftim."
   correctDecision: 0
   reward: 10
   sanityPenalty: 5
-  helpResponse: "Sa\u011F ol evlad\u0131m, iyi geldi."
-  rejectResponse: "Peki evlad\u0131m, kolay gelsin."
+  helpResponse: "Sa\u011F ol, kahvalt\u0131 da oldu bu."
+  rejectResponse: "Tamam, marketten \xE7ikolata al\u0131r\u0131m."
   bodyMesh: {fileID: 4300000, guid: 186961efab824574d9bc8eeddf9fbbbd, type: 2}
