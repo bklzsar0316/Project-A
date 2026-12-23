@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
-  m_Name: Visitor_1_Kaan
+  m_Name: "Visitor_1_\u0130smet"
   m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
-  patientName: Kaan
+  patientName: "\u0130smet"
   patientIdentity: 0
   creatureType: {fileID: 0}
   disease: {fileID: 0}
   patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
   examinationDialogues:
-  - "Selam! Ben Kaan, antrenmandan yeni \xE7\u0131kt\u0131m."
-  - "\xDC\xE7 haftaya g\xFCre\u015F turnuvam var, hocam toparlanmam\u0131 istiyor."
-  - Bir kutu protein tozu alabilir miyim?
+  - "Selam, protein tozu var m\u0131?"
+  - "\xDC\xE7 hafta sonra g\xFCre\u015F turnuvam var."
+  - Bir kutu alsam yeter.
   treatmentDialogues: []
   temperature: 37.2
   baseBPM: 88
@@ -32,10 +32,14 @@ MonoBehaviour:
   requestType: 1
   requestedProduct: {fileID: 11400000, guid: 4d90299b0fb477348bb6e14e6bfa24a7, type: 2}
   requestSummary: Protein tozu istiyorum.
-  registryNote: "G\xFCre\u015F kul\xFCb\xFC \xFCyesi. D\xFCzenli m\xFC\u015Fteri."
+  registryNote: "G\xFCre\u015F kul\xFCb\xFCnde ba\u015Fkan. Yard\u0131m tesisinin
+    d\xFCzenli m\xFC\u015Fterisi."
+  repeatLine: Protein tozu almak istiyorum.
+  waitingLine: Tamam, bekliyorum.
+  wrongProductLine: "Bu de\u011Fil, ben protein tozu istemi\u015Ftim."
   correctDecision: 0
   reward: 10
   sanityPenalty: 5
-  helpResponse: "Eyvallah, turnuvada sizi de anar\u0131m!"
-  rejectResponse: "Peki... Ba\u015Fka yere bakar\u0131m."
+  helpResponse: "Sa\u011F ol, kolay gelsin."
+  rejectResponse: "Tamam, ba\u015Fka yere bakar\u0131m."
   bodyMesh: {fileID: 4300000, guid: 8c9d34a9fcc3ebb448692e5ee63dee9e, type: 2}

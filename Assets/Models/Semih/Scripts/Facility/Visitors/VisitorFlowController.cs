@@ -89,13 +89,13 @@ public class VisitorFlowController : MonoBehaviour
         if (_stage == Stage.Deciding)
         {
             // Ikinci konusmada giris tekrarlanmaz, dogrudan karar gosterilir.
-            string[] lines = _introHeard ? new[] { data.RequestSummary } : data.ExaminationDialogues;
+            string[] lines = _introHeard ? new[] { data.RepeatLine } : data.ExaminationDialogues;
             _introHeard = true;
             dialogueUI.Open(data.PatientName, lines, true, OnHelp, OnReject);
         }
         else if (_stage == Stage.Delivering)
         {
-            dialogueUI.Open(data.PatientName, new[] { data.RequestedProduct.ProductName + " bekliyorum." },
+            dialogueUI.Open(data.PatientName, new[] { data.WaitingLine },
                 false, null, OnReject);
         }
     }
@@ -111,7 +111,7 @@ public class VisitorFlowController : MonoBehaviour
 
         if (product != _current.Data.RequestedProduct)
         {
-            Message("Bu istediğim ürün değil. " + _current.Data.RequestedProduct.ProductName + " istiyorum.");
+            Message(_current.Data.PatientName + "\n" + _current.Data.WrongProductLine);
             return false;
         }
 

@@ -18,9 +18,9 @@ MonoBehaviour:
   disease: {fileID: 0}
   patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
   examinationDialogues:
-  - "\u0130yi. G\xFCnler. Ben Cemil."
-  - "G\xFCne\u015F... bug\xFCn \xE7ok g\xFCr\xFClt\xFCl\xFC."
-  - "Bal istiyorum. Ar\u0131lar beni art\u0131k tan\u0131m\u0131yor."
+  - "\u0130yi g\xFCnler, bal var m\u0131?"
+  - "Eskiden kendim yapard\u0131m, ar\u0131lar\u0131m vard\u0131."
+  - En son 1987'de yedim.
   treatmentDialogues: []
   temperature: 29.4
   baseBPM: 38
@@ -33,9 +33,12 @@ MonoBehaviour:
   requestedProduct: {fileID: 11400000, guid: c7f0736102eaef14ab45c60c09af6f12, type: 2}
   requestSummary: "Do\u011Fal bal istiyorum."
   registryNote: "Cemil ad\u0131na kay\u0131t 1987'de kapat\u0131lm\u0131\u015F."
+  repeatLine: "Bir kavanoz bal alacakt\u0131m."
+  waitingLine: Tamam, beklerim.
+  wrongProductLine: "Bu de\u011Fil, ben bal istedim."
   correctDecision: 1
   reward: 10
   sanityPenalty: 15
-  helpResponse: "Te\u015Fekk\xFCr ederim. Art\u0131k i\xE7erideyim."
-  rejectResponse: "Kap\u0131n\u0131z... bir g\xFCn a\xE7\u0131k kalacak."
+  helpResponse: "Sa\u011F ol, yine gelirim."
+  rejectResponse: "Tamam, yar\u0131n yine sorar\u0131m."
   bodyMesh: {fileID: 4300000, guid: 6442b2da795eff244aef206afcfd816a, type: 2}

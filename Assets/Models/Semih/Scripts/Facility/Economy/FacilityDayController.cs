@@ -93,17 +93,17 @@ public class FacilityDayController : MonoBehaviour
             _money += e.Visitor.Reward;
             _earnedToday += e.Visitor.Reward;
             _sanity.Increase(config.CorrectSanityGain);
-            result = "Doğru karar: +" + e.Visitor.Reward + " TL, +" + config.CorrectSanityGain + " akıl sağlığı";
+            result = "Doğru karar, +" + e.Visitor.Reward + " TL, +" + config.CorrectSanityGain + " akıl sağlığı";
         }
         else
         {
             _sanity.Decrease(e.Visitor.SanityPenalty);
             result = (e.Visitor.IsAnomaly ? "O bir insan değildi" : "Yanlış karar") +
-                     ": -" + e.Visitor.SanityPenalty + " akıl sağlığı";
+                     ", -" + e.Visitor.SanityPenalty + " akıl sağlığı";
         }
 
         string response = e.Decision == VisitorDecision.Help ? e.Visitor.HelpResponse : e.Visitor.RejectResponse;
-        EventBus.Publish(new FacilityMessageEvent(e.Visitor.PatientName + ": \"" + response + "\"\n" + result));
+        EventBus.Publish(new FacilityMessageEvent(e.Visitor.PatientName + "\n" + response + "\n" + result));
         PublishStats();
 
         if (_sanity.IsEmpty || _remaining <= 0)

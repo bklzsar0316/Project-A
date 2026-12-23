@@ -18,9 +18,9 @@ MonoBehaviour:
   disease: {fileID: 0}
   patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
   examinationDialogues:
-  - Selam. Rasim ben. Saatim bozuldu.
-  - Hep geri gidiyor. Ben de onunla gidiyorum.
-  - "Beni... yani saati d\xFCzeltir misiniz?"
+  - Selam, saatim bozuldu.
+  - "S\xFCrekli geri kal\u0131yor."
+  - "Yar\u0131n do\u011Faca\u011F\u0131m, o zamana kadar laz\u0131m."
   treatmentDialogues: []
   temperature: 41.8
   baseBPM: 132
@@ -33,9 +33,12 @@ MonoBehaviour:
   requestedProduct: {fileID: 0}
   requestSummary: Saatimi tamir ettirmek istiyorum.
   registryNote: "Do\u011Fum tarihi yar\u0131na ait g\xF6r\xFCn\xFCyor."
+  repeatLine: Saate bakabilir misin?
+  waitingLine: 
+  wrongProductLine: 
   correctDecision: 1
   reward: 10
   sanityPenalty: 15
-  helpResponse: "D\xFCzeldi. Art\u0131k senin saatin geri gidecek."
-  rejectResponse: "Zaten d\xFCn de b\xF6yle demi\u015Ftin."
+  helpResponse: "Sa\u011F ol, yar\u0131n g\xF6r\xFC\u015F\xFCr\xFCz."
+  rejectResponse: "Tamam, d\xFCn de olmaz demi\u015Ftin."
   bodyMesh: {fileID: 4300000, guid: 45ef7ad5ed3683f4287466a26aa09c3b, type: 2}

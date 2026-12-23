@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
-  m_Name: Visitor_2_Derya
+  m_Name: Visitor_2_Melike
   m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
-  patientName: Derya
+  patientName: Melike
   patientIdentity: 0
   creatureType: {fileID: 0}
   disease: {fileID: 0}
   patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
   examinationDialogues:
-  - "Merhaba, ben Derya. Maratona haz\u0131rlan\u0131yorum."
-  - "Son g\xFCnlerde hep \xFC\u015F\xFCtt\xFCm, ko\u015Fular\u0131m aksad\u0131."
-  - "C vitamini ar\u0131yorum, var m\u0131?"
+  - "Merhaba, C vitamini alacakt\u0131m."
+  - "\u0130ki haftad\u0131r nezleyim, ge\xE7medi."
+  - "Yak\u0131nda maratona girece\u011Fim, o y\xFCzden laz\u0131m."
   treatmentDialogues: []
   temperature: 36.6
   baseBPM: 56
@@ -32,10 +32,14 @@ MonoBehaviour:
   requestType: 1
   requestedProduct: {fileID: 11400000, guid: fd675f39f380af646a6618e1d92a9159, type: 2}
   requestSummary: C vitamini istiyorum.
-  registryNote: "Amat\xF6r ko\u015Fucu. Nabz\u0131 sporcu oldu\u011Fu i\xE7in d\xFC\u015F\xFCk."
+  registryNote: "Parkur ko\u015Fucusu. Nabz\u0131 normal bir insana g\xF6re d\xFC\u015F\xFCk,
+    fakat sporcu olmas\u0131 bunu tetikliyor olabilir."
+  repeatLine: "C vitamini var m\u0131?"
+  waitingLine: Olur beklerim.
+  wrongProductLine: "Ben C vitamini istemi\u015Ftim"
   correctDecision: 0
   reward: 10
   sanityPenalty: 5
-  helpResponse: "Harika, yar\u0131n sabah ko\u015Fuya \xE7\u0131k\u0131yorum!"
-  rejectResponse: "Ama ben sadece vitamin istemi\u015Ftim..."
+  helpResponse: "Te\u015Fekk\xFCr ederim, iyi g\xFCnler."
+  rejectResponse: "Peki, eczaneye sorar\u0131m."
   bodyMesh: {fileID: 4300000, guid: ad883f871aeaca4498142421a6701a58, type: 2}

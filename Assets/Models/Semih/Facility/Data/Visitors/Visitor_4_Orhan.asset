@@ -18,10 +18,9 @@ MonoBehaviour:
   disease: {fileID: 0}
   patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
   examinationDialogues:
-  - "Selam. Ad\u0131m Orhan."
-  - "\u0130\u015Ften \xE7\u0131kar\u0131ld\u0131m, eve nas\u0131l s\xF6yleyece\u011Fimi
-    bilmiyorum."
-  - "Be\u015F dakika dinler misin?"
+  - "Selam, biraz konu\u015Fabilir miyiz?"
+  - "Ge\xE7en hafta i\u015Ften \xE7\u0131kar\u0131ld\u0131m."
+  - "E\u015Fime daha s\xF6ylemedim, nas\u0131l s\xF6yleyece\u011Fimi bilmiyorum."
   treatmentDialogues: []
   temperature: 36.9
   baseBPM: 94
@@ -34,9 +33,12 @@ MonoBehaviour:
   requestedProduct: {fileID: 0}
   requestSummary: "\u0130\u015Fimi kaybettim, konu\u015Fmak istiyorum."
   registryNote: "Depo \xE7al\u0131\u015Fan\u0131. Ge\xE7en hafta i\u015Ften \xE7\u0131kar\u0131lm\u0131\u015F."
+  repeatLine: "Vaktin var m\u0131?"
+  waitingLine: 
+  wrongProductLine: 
   correctDecision: 0
   reward: 10
   sanityPenalty: 5
-  helpResponse: "Anlat\u0131nca hafifledi. Bu ak\u015Fam s\xF6yleyece\u011Fim."
-  rejectResponse: "Bo\u015F ver, kendim hallederim."
+  helpResponse: "Sa\u011F ol, bu ak\u015Fam s\xF6yleyece\u011Fim."
+  rejectResponse: "Tamam, sorun de\u011Fil."
   bodyMesh: {fileID: 4300000, guid: a651d4b6a1d97d245a09316840fe4297, type: 2}

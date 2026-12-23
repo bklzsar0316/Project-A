@@ -17,6 +17,14 @@ public class SO_VisitorData : SO_PatientCaseData
     [Tooltip("Monitordeki kayit notu. Anlatilanla celisirse anomali ipucudur.")]
     [SerializeField, TextArea] private string registryNote;
 
+    [Header("Ek replikler")]
+    [Tooltip("Girisi dinledikten sonra tekrar konusulunca soyler.")]
+    [SerializeField, TextArea] private string repeatLine;
+    [Tooltip("Yalnizca urun isteyenler: urunu beklerken konusulunca soyler.")]
+    [SerializeField, TextArea] private string waitingLine;
+    [Tooltip("Yalnizca urun isteyenler: yanlis urun verilince soyler.")]
+    [SerializeField, TextArea] private string wrongProductLine;
+
     [Header("Karar")]
     [SerializeField] private VisitorDecision correctDecision = VisitorDecision.Help;
     [SerializeField, Min(0)] private int reward = 10;
@@ -32,6 +40,9 @@ public class SO_VisitorData : SO_PatientCaseData
     public SO_ProductData RequestedProduct => requestedProduct;
     public string RequestSummary => requestSummary;
     public string RegistryNote => registryNote;
+    public string RepeatLine => repeatLine;
+    public string WaitingLine => waitingLine;
+    public string WrongProductLine => wrongProductLine;
     public VisitorDecision CorrectDecision => correctDecision;
     public int Reward => reward;
     public float SanityPenalty => sanityPenalty;
