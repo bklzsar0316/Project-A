@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
+  m_Name: Visitor_6_Cemil
+  m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
+  patientName: Cemil
+  patientIdentity: 1
+  creatureType: {fileID: 0}
+  disease: {fileID: 0}
+  patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
+  examinationDialogues:
+  - "\u0130yi. G\xFCnler. Ben Cemil."
+  - "G\xFCne\u015F... bug\xFCn \xE7ok g\xFCr\xFClt\xFCl\xFC."
+  - "Bal istiyorum. Ar\u0131lar beni art\u0131k tan\u0131m\u0131yor."
+  treatmentDialogues: []
+  temperature: 29.4
+  baseBPM: 38
+  pulseIrregularity: 0.05
+  pulseRhythmType: 0
+  pupilMinScale: 0.4
+  pupilShrinkSpeed: 2
+  pupilExpandSpeed: 1.4
+  requestType: 1
+  requestedProduct: {fileID: 11400000, guid: c7f0736102eaef14ab45c60c09af6f12, type: 2}
+  requestSummary: "Do\u011Fal bal istiyorum."
+  registryNote: "Cemil ad\u0131na kay\u0131t 1987'de kapat\u0131lm\u0131\u015F."
+  correctDecision: 1
+  reward: 10
+  sanityPenalty: 15
+  helpResponse: "Te\u015Fekk\xFCr ederim. Art\u0131k i\xE7erideyim."
+  rejectResponse: "Kap\u0131n\u0131z... bir g\xFCn a\xE7\u0131k kalacak."
+  bodyMesh: {fileID: 4300000, guid: 6442b2da795eff244aef206afcfd816a, type: 2}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea1be0d1098f0654db7feae98e88d6e8, type: 3}
+  m_Name: FacilityConfig
+  m_EditorClassIdentifier: Assembly-CSharp::SO_FacilityConfig
+  baseVisitors: 6
+  daysPerExtraVisitor: 2
+  maxVisitors: 12
+  rentBaseRatio: 0.5
+  rentGrowthRatio: 0.4
+  rentGrowthDays: 6
+  rentRewardBase: 10
+  rentRounding: 5
+  startingMoney: 0
+  correctSanityGain: 2
+  visitorPool:
+  - {fileID: 11400000, guid: cb38c79b994e10c479c017e5321941b8, type: 2}
+  - {fileID: 11400000, guid: 957e159110e00fa45aec597eefd529c5, type: 2}
+  - {fileID: 11400000, guid: 5a88887bb295d7946ba2347e1514ad03, type: 2}
+  - {fileID: 11400000, guid: 95b9f35b64abe4248b2aaa99da9ac3e2, type: 2}
+  - {fileID: 11400000, guid: a3ab20d19a85eec43bc23243753b1919, type: 2}
+  - {fileID: 11400000, guid: 5ef03496e1250b649a8ff24244854d20, type: 2}
+  - {fileID: 11400000, guid: 9ce8505e9e2b57445b772c90641c399f, type: 2}
+  - {fileID: 11400000, guid: 43f4c2c0b4f35cf49a9a6cd0e12eda3f, type: 2}

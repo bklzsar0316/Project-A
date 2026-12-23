@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
+  m_Name: Visitor_8_Rasim
+  m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
+  patientName: Rasim
+  patientIdentity: 1
+  creatureType: {fileID: 0}
+  disease: {fileID: 0}
+  patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
+  examinationDialogues:
+  - Selam. Rasim ben. Saatim bozuldu.
+  - Hep geri gidiyor. Ben de onunla gidiyorum.
+  - "Beni... yani saati d\xFCzeltir misiniz?"
+  treatmentDialogues: []
+  temperature: 41.8
+  baseBPM: 132
+  pulseIrregularity: 0.5
+  pulseRhythmType: 1
+  pupilMinScale: 0.4
+  pupilShrinkSpeed: 2
+  pupilExpandSpeed: 1.4
+  requestType: 2
+  requestedProduct: {fileID: 0}
+  requestSummary: Saatimi tamir ettirmek istiyorum.
+  registryNote: "Do\u011Fum tarihi yar\u0131na ait g\xF6r\xFCn\xFCyor."
+  correctDecision: 1
+  reward: 10
+  sanityPenalty: 15
+  helpResponse: "D\xFCzeldi. Art\u0131k senin saatin geri gidecek."
+  rejectResponse: "Zaten d\xFCn de b\xF6yle demi\u015Ftin."
+  bodyMesh: {fileID: 4300000, guid: 45ef7ad5ed3683f4287466a26aa09c3b, type: 2}

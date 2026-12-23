@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b63aa04abc3b34eaf2cd086da28e16, type: 3}
+  m_Name: Visitor_3_Nermin
+  m_EditorClassIdentifier: Assembly-CSharp::SO_VisitorData
+  patientName: Nermin
+  patientIdentity: 0
+  creatureType: {fileID: 0}
+  disease: {fileID: 0}
+  patientPrefab: {fileID: 9158125158690717869, guid: 0a041920740f3514885fad804fd846d3, type: 3}
+  examinationDialogues:
+  - "\u0130yi g\xFCnler evlad\u0131m. Ben Nermin."
+  - "K\u0131z\u0131m ba\u015Fka \u015Fehre ta\u015F\u0131nd\u0131, ev \xE7ok sessizle\u015Fti."
+  - "Biraz konu\u015Facak birine ihtiyac\u0131m vard\u0131."
+  treatmentDialogues: []
+  temperature: 36.5
+  baseBPM: 72
+  pulseIrregularity: 0.03
+  pulseRhythmType: 0
+  pupilMinScale: 0.4
+  pupilShrinkSpeed: 2
+  pupilExpandSpeed: 1.4
+  requestType: 0
+  requestedProduct: {fileID: 0}
+  requestSummary: "Biraz dertle\u015Fmek istiyorum."
+  registryNote: "Emekli \xF6\u011Fretmen. K\u0131z\u0131 ge\xE7en ay ta\u015F\u0131nd\u0131."
+  correctDecision: 0
+  reward: 10
+  sanityPenalty: 5
+  helpResponse: "\u0130\xE7im ferahlad\u0131, sa\u011F ol evlad\u0131m."
+  rejectResponse: Demek kimsenin vakti yok...
+  bodyMesh: {fileID: 4300000, guid: 186961efab824574d9bc8eeddf9fbbbd, type: 2}
