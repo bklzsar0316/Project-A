@@ -1,4 +1,17 @@
+using System;
 using UnityEngine;
+
+[Serializable]
+public class VisitorReplyOption
+{
+    [SerializeField, TextArea] private string text;
+    [SerializeField] private bool isCorrect;
+    [SerializeField, TextArea] private string response;
+
+    public string Text => text;
+    public bool IsCorrect => isCorrect;
+    public string Response => response;
+}
 
 /// <summary>
 /// Yeni oyunun ziyaretci verisi. SO_PatientCaseData'dan turer; isim, konusma, ates ve nabiz alanlari
@@ -33,6 +46,10 @@ public class SO_VisitorData : SO_PatientCaseData
     [SerializeField, TextArea] private string helpResponse;
     [SerializeField, TextArea] private string rejectResponse;
 
+    [Header("Cevap secenekleri")]
+    [Tooltip("Yalnizca Dert anlatma ve Teknik yardim ziyaretcilerinde Yardim Et deyince gosterilir.")]
+    [SerializeField] private VisitorReplyOption[] replyOptions;
+
     [Header("Gorunum")]
     [SerializeField] private Mesh bodyMesh;
 
@@ -48,6 +65,11 @@ public class SO_VisitorData : SO_PatientCaseData
     public float SanityPenalty => sanityPenalty;
     public string HelpResponse => helpResponse;
     public string RejectResponse => rejectResponse;
+    public VisitorReplyOption[] ReplyOptions => replyOptions;
+    public bool HasReplyOptions =>
+        requestType != VisitorRequestType.Product &&
+        replyOptions != null &&
+        replyOptions.Length > 0;
     public Mesh BodyMesh => bodyMesh;
     public bool IsAnomaly => PatientIdentity == PatientIdentity.Monster;
 }

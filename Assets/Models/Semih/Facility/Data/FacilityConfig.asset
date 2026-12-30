@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea1be0d1098f0654db7feae98e88d6e8, type: 3}
   m_Name: FacilityConfig
   m_EditorClassIdentifier: Assembly-CSharp::SO_FacilityConfig
+  dailyVisitorCounts:
+  - 4
+  - 6
+  - 8
   baseVisitors: 6
   daysPerExtraVisitor: 2
   maxVisitors: 12

@@ -200,7 +200,9 @@ public class FacilityDayController : MonoBehaviour
             _earnedToday += earned;
             _sanity.IncreaseSanity(config.CorrectSanityGain);
             result = "Doğru karar, +" + earned + " TL, +" + config.CorrectSanityGain + " akıl sağlığı";
-            response = e.Decision == VisitorDecision.Help ? e.Visitor.HelpResponse : e.Visitor.RejectResponse;
+            response = !string.IsNullOrEmpty(e.CustomResponse)
+                ? e.CustomResponse
+                : (e.Decision == VisitorDecision.Help ? e.Visitor.HelpResponse : e.Visitor.RejectResponse);
         }
         else
         {
@@ -210,13 +212,21 @@ public class FacilityDayController : MonoBehaviour
             {
                 reason = e.Visitor.IsAnomaly ? "O bir insan değildi (yanlış ürün)" : "Yanlış ürün";
             }
+            else if (e.WrongReply)
+            {
+                reason = "Yanlış cevap";
+            }
             else
             {
                 reason = e.Visitor.IsAnomaly ? "O bir insan değildi" : "Yanlış karar";
             }
             result = reason + ", -" + e.Visitor.SanityPenalty + " akıl sağlığı";
 
-            if (e.WrongProduct && !string.IsNullOrEmpty(e.Visitor.WrongProductLine))
+            if (!string.IsNullOrEmpty(e.CustomResponse))
+            {
+                response = e.CustomResponse;
+            }
+            else if (e.WrongProduct && !string.IsNullOrEmpty(e.Visitor.WrongProductLine))
             {
                 response = e.Visitor.WrongProductLine;
             }

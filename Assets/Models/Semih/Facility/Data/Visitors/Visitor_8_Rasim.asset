@@ -41,4 +41,14 @@ MonoBehaviour:
   sanityPenalty: 15
   helpResponse: "Sa\u011F ol, yar\u0131n g\xF6r\xFC\u015F\xFCr\xFCz."
   rejectResponse: "Tamam, d\xFCn de olmaz demi\u015Ftin."
+  replyOptions:
+  - text: "Pili bitmi\u015F olabilir, yeni pil tak\u0131p ayarlayal\u0131m."
+    isCorrect: 0
+    response: "Sa\u011F ol, yar\u0131n do\u011Fdu\u011Fumda g\xF6r\xFC\u015F\xFCr\xFCz."
+  - text: "Mekanizmay\u0131 temizleyip akrebi ileri alal\u0131m."
+    isCorrect: 0
+    response: "Zaman zaten ters ak\u0131yor, yar\u0131n g\xF6r\xFC\u015F\xFCr\xFCz."
+  - text: "Bu saat tamir olmaz, yenisini al."
+    isCorrect: 0
+    response: "D\xFCn de ayn\u0131s\u0131n\u0131 demi\u015Ftin."
   bodyMesh: {fileID: 4300000, guid: 45ef7ad5ed3683f4287466a26aa09c3b, type: 2}

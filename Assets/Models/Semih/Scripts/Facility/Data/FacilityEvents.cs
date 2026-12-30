@@ -27,6 +27,8 @@ public struct VisitorResolvedEvent
     public bool IsCorrect;
     public bool WrongProduct;
     public bool PriceRejected;
+    public bool WrongReply;
+    public string CustomResponse;
 }
 
 /// <summary>Stok, bekleyen siparis, satis fiyati veya gunluk piyasa degistiginde yayinlanir.</summary>

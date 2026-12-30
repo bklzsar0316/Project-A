@@ -42,4 +42,14 @@ MonoBehaviour:
   sanityPenalty: 5
   helpResponse: "Sa\u011F ol, \u015Fark\u0131 bitince sana da dinletirim."
   rejectResponse: "Tamam, ba\u015Fka zaman konu\u015Furuz."
+  replyOptions:
+  - text: "Dinliyorum, nas\u0131l bir tarzda yapt\u0131n anlat bakal\u0131m."
+    isCorrect: 1
+    response: "Sa\u011F ol! Synth a\u011F\u0131rl\u0131kl\u0131 yapt\u0131m, bitince sana da dinletirim."
+  - text: "Burada m\xFCzik dinlemiyoruz, internete y\xFCkle."
+    isCorrect: 0
+    response: "Sadece heyecan\u0131m\u0131 payla\u015Fmak istemi\u015Ftim, bo\u015F ver..."
+  - text: "\u015Eark\u0131y\u0131 b\u0131rak, \xF6nce ahtapotlar\u0131n ka\xE7 baca\u011F\u0131 var onu s\xF6yle."
+    isCorrect: 0
+    response: "Beni hi\xE7 dinlemiyorsun ki, gidiyorum."
   bodyMesh: {fileID: 4300000, guid: a651d4b6a1d97d245a09316840fe4297, type: 2}

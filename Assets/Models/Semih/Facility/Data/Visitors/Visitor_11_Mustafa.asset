@@ -42,4 +42,14 @@ MonoBehaviour:
   helpResponse: "Abbi \xE7al\u0131\u015Ft\u0131, GTA 6 yay\u0131n\u0131na sen de
     gel."
   rejectResponse: "Kahnka tamam, telefondan yay\u0131n a\xE7ar\u0131m."
+  replyOptions:
+  - text: "Mikrofonu buzdolab\u0131na koy, m\u0131knat\u0131s\u0131 g\xFC\xE7lenir."
+    isCorrect: 0
+    response: "Abbi ne diyorsun ya, bozacaks\u0131n mikrofonu!"
+  - text: "Discord'u sil, yay\u0131n\u0131 radyodan yap."
+    isCorrect: 0
+    response: "Kahnka dalga m\u0131 ge\xE7iyorsun, gidiyorum ben."
+  - text: "Giri\u015F jak\u0131n\u0131 ve Discord ses giri\u015F ayar\u0131n\u0131 kontrol edelim, kablo gev\u015Femi\u015F."
+    isCorrect: 1
+    response: "Abbi \xE7al\u0131\u015Ft\u0131! GTA 6 yay\u0131n\u0131na sen de gel."
   bodyMesh: {fileID: 4300000, guid: 56fed1bff49e8fa438b17da1ceada9ba, type: 2}

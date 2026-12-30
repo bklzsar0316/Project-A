@@ -9,6 +9,8 @@ using UnityEngine;
 public class SO_FacilityConfig : ScriptableObject
 {
     [Header("Ziyaretci sayisi")]
+    [Tooltip("Gun bazli ziyaretci sayisi (1. eleman = 1. gun). Bos veya gun sayisi asilirsa asagidaki formul kullanilir.")]
+    [SerializeField] private int[] dailyVisitorCounts;
     [SerializeField, Min(1)] private int baseVisitors = 6;
     [SerializeField, Min(1)] private int daysPerExtraVisitor = 2;
     [SerializeField, Min(1)] private int maxVisitors = 12;
@@ -34,6 +36,7 @@ public class SO_FacilityConfig : ScriptableObject
     [Header("Ziyaretci havuzu")]
     [SerializeField] private SO_VisitorData[] visitorPool;
 
+    public int[] DailyVisitorCounts => dailyVisitorCounts;
     public int StartingMoney => startingMoney;
     public float CorrectSanityGain => correctSanityGain;
     public float MinMarketMultiplier => minMarketMultiplier;
@@ -43,6 +46,11 @@ public class SO_FacilityConfig : ScriptableObject
 
     public int VisitorCount(int day)
     {
+        if (dailyVisitorCounts != null && day >= 1 && day <= dailyVisitorCounts.Length)
+        {
+            return Mathf.Max(1, dailyVisitorCounts[day - 1]);
+        }
+
         return Mathf.Min(baseVisitors + day / daysPerExtraVisitor, maxVisitors);
     }
 

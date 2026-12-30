@@ -31,6 +31,11 @@ public class VisitorDataEditor : Editor
             Text("waitingLine", "Ürünü beklerken konuşunca");
             Text("wrongProductLine", "Yanlış ürün verince");
         }
+        else
+        {
+            Header("CEVAP SEÇENEKLERİ (Yardım Et deyince çıkar)");
+            DrawReplyOptions(Find("replyOptions"));
+        }
         Text("helpResponse", "Yardım edince");
         Text("rejectResponse", "Geri çevrilince");
 
@@ -81,6 +86,41 @@ public class VisitorDataEditor : Editor
         {
             lines.arraySize++;
             lines.GetArrayElementAtIndex(lines.arraySize - 1).stringValue = "";
+        }
+    }
+
+    private void DrawReplyOptions(SerializedProperty options)
+    {
+        int remove = -1;
+        for (int i = 0; i < options.arraySize; i++)
+        {
+            SerializedProperty item = options.GetArrayElementAtIndex(i);
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    EditorGUILayout.LabelField((i + 1) + ". cevap", EditorStyles.boldLabel);
+                    SerializedProperty isCorrect = item.FindPropertyRelative("isCorrect");
+                    isCorrect.boolValue = EditorGUILayout.ToggleLeft("Doğru cevap", isCorrect.boolValue, GUILayout.Width(110));
+                    if (GUILayout.Button("Sil", GUILayout.Width(45))) remove = i;
+                }
+
+                EditorGUILayout.LabelField("Cevap metni");
+                Area(item.FindPropertyRelative("text"));
+                EditorGUILayout.LabelField("Ziyaretçinin tepkisi");
+                Area(item.FindPropertyRelative("response"));
+            }
+        }
+
+        if (remove >= 0) options.DeleteArrayElementAtIndex(remove);
+        if (GUILayout.Button("Cevap ekle"))
+        {
+            int newIndex = options.arraySize;
+            options.arraySize++;
+            SerializedProperty added = options.GetArrayElementAtIndex(newIndex);
+            added.FindPropertyRelative("text").stringValue = "";
+            added.FindPropertyRelative("isCorrect").boolValue = false;
+            added.FindPropertyRelative("response").stringValue = "";
         }
     }
 

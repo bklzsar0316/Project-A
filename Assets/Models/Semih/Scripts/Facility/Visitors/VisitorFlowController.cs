@@ -100,7 +100,8 @@ public class VisitorFlowController : MonoBehaviour
             // Ikinci konusmada giris tekrarlanmaz, dogrudan karar gosterilir.
             string[] lines = _introHeard ? new[] { data.RepeatLine } : data.ExaminationDialogues;
             _introHeard = true;
-            dialogueUI.Open(data.PatientName, lines, true, OnHelp, OnReject);
+            VisitorReplyOption[] replies = data.HasReplyOptions ? data.ReplyOptions : null;
+            dialogueUI.Open(data.PatientName, lines, true, OnHelp, OnReject, replies, OnReplySelected);
         }
         else if (_stage == Stage.Delivering)
         {
@@ -152,12 +153,32 @@ public class VisitorFlowController : MonoBehaviour
         Resolve(VisitorDecision.Help);
     }
 
+    private void OnReplySelected(VisitorReplyOption option)
+    {
+        if (_stage != Stage.Deciding || _current == null || option == null) return;
+
+        bool shouldHelp = _current.Data.CorrectDecision == VisitorDecision.Help;
+        bool isCorrect = shouldHelp && option.IsCorrect;
+        bool wrongReply = shouldHelp && !option.IsCorrect;
+        Resolve(
+            VisitorDecision.Help,
+            isCorrectOverride: isCorrect,
+            wrongReply: wrongReply,
+            customResponse: option.Response);
+    }
+
     private void OnReject()
     {
         if (_stage == Stage.Deciding || _stage == Stage.Delivering) Resolve(VisitorDecision.Reject);
     }
 
-    private void Resolve(VisitorDecision decision, bool? isCorrectOverride = null, bool wrongProduct = false, bool priceRejected = false)
+    private void Resolve(
+        VisitorDecision decision,
+        bool? isCorrectOverride = null,
+        bool wrongProduct = false,
+        bool priceRejected = false,
+        bool wrongReply = false,
+        string customResponse = null)
     {
         VisitorNPC visitor = _current;
         visitor.Session.SetDecision(decision == VisitorDecision.Help ? PatientDecision.Treat : PatientDecision.Reject);
@@ -181,7 +202,9 @@ public class VisitorFlowController : MonoBehaviour
             Decision = decision,
             IsCorrect = isCorrect,
             WrongProduct = wrongProduct,
-            PriceRejected = priceRejected
+            PriceRejected = priceRejected,
+            WrongReply = wrongReply,
+            CustomResponse = customResponse
         });
     }
 
