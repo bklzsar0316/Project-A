@@ -15,3 +15,8 @@ MonoBehaviour:
   productName: C Vitamini
   category: 0
   icon: {fileID: 21300000, guid: 6ce0fd1fe267f4f43accc2d2109be19a, type: 3}
+  unitCost: 6
+  suggestedPrice: 10
+  maxPriceMultiplier: 1.6
+  startingStock: 3
+  orderPackSize: 5

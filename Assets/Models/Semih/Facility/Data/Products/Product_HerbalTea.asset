@@ -15,3 +15,8 @@ MonoBehaviour:
   productName: "Bitki \xC7ay\u0131"
   category: 2
   icon: {fileID: 21300000, guid: 28ecfcbc598bc7e4d8a2b91d2f3add0b, type: 3}
+  unitCost: 5
+  suggestedPrice: 8
+  maxPriceMultiplier: 1.6
+  startingStock: 4
+  orderPackSize: 6

@@ -5,13 +5,42 @@ namespace Player
 {
     public class PlayerInteractor : MonoBehaviour
     {
+        public static PlayerInteractor Instance { get; private set; }
+
         [SerializeField] private Camera cam;
         [SerializeField] private float rayDistance;
+        [SerializeField] private Transform productHoldPoint;
 
         private IInteractable _heldItem;
 
+        public Camera RayCamera => cam;
+        public Transform ProductHoldPoint => productHoldPoint;
         public IInteractable HeldItem => _heldItem;
         public event Action<IInteractable> Interacted;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+
+            if (productHoldPoint == null && cam != null)
+            {
+                productHoldPoint = cam.transform.Find("HoldPoint");
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
 
         private void OnEnable()
         {
@@ -74,6 +103,18 @@ namespace Player
             {
                 _heldItem = null;
             }
+        }
+
+        public bool TryRaycast(
+            out RaycastHit hit,
+            float distance,
+            QueryTriggerInteraction triggerInteraction = QueryTriggerInteraction.Ignore)
+        {
+            hit = default;
+            if (cam == null) return false;
+
+            Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            return Physics.Raycast(ray, out hit, distance, Physics.DefaultRaycastLayers, triggerInteraction);
         }
     }
 }

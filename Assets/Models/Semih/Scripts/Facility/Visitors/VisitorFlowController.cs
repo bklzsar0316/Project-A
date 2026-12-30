@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Player;
 using UnityEngine;
 
 /// <summary>
@@ -27,6 +28,10 @@ public class VisitorFlowController : MonoBehaviour
     private bool _introHeard;
 
     public VisitorNPC Current => _current;
+    public SO_VisitorData ActiveVisitorData =>
+        _current != null && (_stage == Stage.Deciding || _stage == Stage.Delivering)
+            ? _current.Data
+            : null;
     public bool IsWaitingForVisitor => _stage == Stage.Empty;
     public bool IsWaitingForProduct => _stage == Stage.Delivering;
 
@@ -43,6 +48,10 @@ public class VisitorFlowController : MonoBehaviour
     public void ResetFlow()
     {
         dialogueUI.Close();
+        if (PlayerInteractor.Instance != null && PlayerInteractor.Instance.HeldItem is ProductItem heldProduct)
+        {
+            heldProduct.ReturnToShelf();
+        }
         if (_current != null) Destroy(_current.gameObject);
         foreach (VisitorNPC visitor in _leaving)
         {
@@ -100,7 +109,7 @@ public class VisitorFlowController : MonoBehaviour
         }
     }
 
-    /// <summary>Elde tutulan urunu penceredeki ziyaretciye verir. Dogru urunse true.</summary>
+    /// <summary>Elde tutulan urunu penceredeki ziyaretciye verir. Urun teslim alindiysa (veya reddedilip gorusme bittiyse) true.</summary>
     public bool TryDeliver(VisitorNPC visitor, SO_ProductData product)
     {
         if (visitor != _current || _stage != Stage.Delivering)
@@ -111,9 +120,17 @@ public class VisitorFlowController : MonoBehaviour
 
         if (product != _current.Data.RequestedProduct)
         {
-            Message(_current.Data.PatientName + "\n" + _current.Data.WrongProductLine);
-            return false;
+            Resolve(VisitorDecision.Help, isCorrectOverride: false, wrongProduct: true);
+            return true;
         }
+
+        if (day != null && !day.Inventory.RollPriceAcceptance(product))
+        {
+            Resolve(VisitorDecision.Help, isCorrectOverride: false, priceRejected: true);
+            return true;
+        }
+
+        if (day != null) day.TryConsumeProduct(product);
 
         Resolve(VisitorDecision.Help);
         return true;
@@ -140,7 +157,7 @@ public class VisitorFlowController : MonoBehaviour
         if (_stage == Stage.Deciding || _stage == Stage.Delivering) Resolve(VisitorDecision.Reject);
     }
 
-    private void Resolve(VisitorDecision decision)
+    private void Resolve(VisitorDecision decision, bool? isCorrectOverride = null, bool wrongProduct = false, bool priceRejected = false)
     {
         VisitorNPC visitor = _current;
         visitor.Session.SetDecision(decision == VisitorDecision.Help ? PatientDecision.Treat : PatientDecision.Reject);
@@ -155,12 +172,16 @@ public class VisitorFlowController : MonoBehaviour
             Destroy(visitor.gameObject);
         });
 
+        bool isCorrect = isCorrectOverride ?? (decision == visitor.Data.CorrectDecision);
+
         PublishCurrent();
         EventBus.Publish(new VisitorResolvedEvent
         {
             Visitor = visitor.Data,
             Decision = decision,
-            IsCorrect = decision == visitor.Data.CorrectDecision
+            IsCorrect = isCorrect,
+            WrongProduct = wrongProduct,
+            PriceRejected = priceRejected
         });
     }
 

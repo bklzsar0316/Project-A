@@ -24,11 +24,21 @@ public class SO_FacilityConfig : ScriptableObject
     [SerializeField, Min(0)] private int startingMoney = 0;
     [SerializeField, Min(0f)] private float correctSanityGain = 2f;
 
+    [Header("Piyasa")]
+    [SerializeField, Min(0.5f)] private float minMarketMultiplier = 0.85f;
+    [SerializeField, Min(0.5f)] private float maxMarketMultiplier = 1.30f;
+
+    [Header("Urun katalogu")]
+    [SerializeField] private SO_ProductData[] productCatalog;
+
     [Header("Ziyaretci havuzu")]
     [SerializeField] private SO_VisitorData[] visitorPool;
 
     public int StartingMoney => startingMoney;
     public float CorrectSanityGain => correctSanityGain;
+    public float MinMarketMultiplier => minMarketMultiplier;
+    public float MaxMarketMultiplier => maxMarketMultiplier;
+    public SO_ProductData[] ProductCatalog => productCatalog;
     public SO_VisitorData[] VisitorPool => visitorPool;
 
     public int VisitorCount(int day)

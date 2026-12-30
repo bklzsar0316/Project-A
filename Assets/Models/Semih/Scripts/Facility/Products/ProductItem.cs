@@ -2,22 +2,21 @@ using Player;
 using UnityEngine;
 
 /// <summary>
-/// Raftan alinan urun. Termometreyle ayni TryHold / ReleaseHeld duzenini kullanir.
-/// Stok sinirsizdir: teslim edilen urun rafa geri doner.
+/// Raftan alinan urun. Sadece kendi urun verisini tasir; sahne nesnelerini veya ziyaretci sinifini tanimaz.
+/// Teslim etme islemi IProductReceiver arayuzu uzerinden yapilir.
 /// </summary>
 public class ProductItem : MonoBehaviour, IInteractable
 {
     [SerializeField] private SO_ProductData data;
-    [SerializeField] private VisitorFlowController flow;
-    [SerializeField] private PlayerInteractor interactor;
-    [SerializeField] private Camera playerCam;
-    [SerializeField] private Transform holdPoint;
-    [SerializeField] private Collider itemCollider;
-    [SerializeField] private float useDistance = 4f;
+    [SerializeField, Min(0.01f)] private float holdScaleMultiplier = 1f;
+    [SerializeField, Min(0.1f)] private float useDistance = 4f;
 
     private Transform _shelfParent;
     private Vector3 _shelfPosition;
     private Quaternion _shelfRotation;
+    private Vector3 _shelfScale;
+    private Collider[] _colliders;
+    private bool[] _colliderStates;
     private bool _isHeld;
 
     public SO_ProductData Data => data;
@@ -27,6 +26,9 @@ public class ProductItem : MonoBehaviour, IInteractable
         _shelfParent = transform.parent;
         _shelfPosition = transform.localPosition;
         _shelfRotation = transform.localRotation;
+        _shelfScale = transform.localScale;
+        _colliders = GetComponentsInChildren<Collider>(true);
+        _colliderStates = new bool[_colliders.Length];
     }
 
     public void Interact()
@@ -37,24 +39,38 @@ public class ProductItem : MonoBehaviour, IInteractable
 
     private void PickUp()
     {
+        PlayerInteractor interactor = PlayerInteractor.Instance;
+        if (data == null || interactor == null || interactor.ProductHoldPoint == null) return;
+
+        FacilityDayController day = FacilityDayController.Instance;
+        if (day != null && !day.Inventory.HasStock(data))
+        {
+            EventBus.Publish(new FacilityMessageEvent(
+                data.ProductName + " stoğu tükendi! Bilgisayardan sipariş ver."));
+            return;
+        }
+
         if (!interactor.TryHold(this)) return;
 
         _isHeld = true;
-        itemCollider.enabled = false;
-        transform.SetParent(holdPoint, false);
+        DisableColliders();
+        transform.SetParent(interactor.ProductHoldPoint, false);
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
+        transform.localScale = _shelfScale * holdScaleMultiplier;
     }
 
     private void Use()
     {
-        Ray ray = playerCam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        if (Physics.Raycast(ray, out RaycastHit hit, useDistance))
+        PlayerInteractor interactor = PlayerInteractor.Instance;
+        if (interactor == null) return;
+
+        if (interactor.TryRaycast(out RaycastHit hit, useDistance, QueryTriggerInteraction.Ignore))
         {
-            VisitorNPC visitor = hit.collider.GetComponentInParent<VisitorNPC>();
-            if (visitor != null)
+            IProductReceiver receiver = hit.collider.GetComponentInParent<IProductReceiver>();
+            if (receiver != null)
             {
-                if (flow.TryDeliver(visitor, data)) ReturnToShelf();
+                if (receiver.TryReceiveProduct(data)) ReturnToShelf();
                 return;
             }
 
@@ -68,20 +84,48 @@ public class ProductItem : MonoBehaviour, IInteractable
         EventBus.Publish(new FacilityMessageEvent("Ürünü ziyaretçiye ver ya da rafa bakıp geri koy."));
     }
 
-    private void ReturnToShelf()
+    public void ReturnToShelf()
     {
+        if (!_isHeld) return;
+
         transform.SetParent(_shelfParent, false);
         transform.localPosition = _shelfPosition;
         transform.localRotation = _shelfRotation;
-        itemCollider.enabled = true;
+        transform.localScale = _shelfScale;
+        RestoreColliders();
         _isHeld = false;
-        interactor.ReleaseHeld(this);
+
+        if (PlayerInteractor.Instance != null)
+        {
+            PlayerInteractor.Instance.ReleaseHeld(this);
+        }
+    }
+
+    private void DisableColliders()
+    {
+        for (int i = 0; i < _colliders.Length; i++)
+        {
+            if (_colliders[i] == null) continue;
+            _colliderStates[i] = _colliders[i].enabled;
+            _colliders[i].enabled = false;
+        }
+    }
+
+    private void RestoreColliders()
+    {
+        for (int i = 0; i < _colliders.Length; i++)
+        {
+            if (_colliders[i] != null) _colliders[i].enabled = _colliderStates[i];
+        }
     }
 
     private void OnDestroy()
     {
         if (!_isHeld) return;
         _isHeld = false;
-        if (interactor != null) interactor.ReleaseHeld(this);
+        if (PlayerInteractor.Instance != null)
+        {
+            PlayerInteractor.Instance.ReleaseHeld(this);
+        }
     }
 }

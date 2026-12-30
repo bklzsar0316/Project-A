@@ -7,6 +7,8 @@ using UnityEngine;
 /// </summary>
 public class FacilityDayController : MonoBehaviour
 {
+    public static FacilityDayController Instance { get; private set; }
+
     [SerializeField] private SO_FacilityConfig config;
     [SerializeField] private VisitorFlowController flow;
     [SerializeField] private DaySummaryUI summaryUI;
@@ -14,6 +16,7 @@ public class FacilityDayController : MonoBehaviour
     [SerializeField, Min(0f)] private float summaryDelay = 2.5f;
 
     private readonly List<SO_VisitorData> _bag = new List<SO_VisitorData>();
+    private readonly ProductInventory _inventory = new ProductInventory();
     private Sanity _sanity;
     private SO_VisitorData _lastDrawn;
     private int _day;
@@ -26,7 +29,27 @@ public class FacilityDayController : MonoBehaviour
     public int Day => _day;
     public int Money => _money;
     public int Remaining => _remaining;
+    public ProductInventory Inventory => _inventory;
     public float SanityRatio => _sanity == null || _sanity.MaxSanity <= 0f ? 1f : _sanity.CurrentSanity / _sanity.MaxSanity;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
 
     private void OnEnable()
     {
@@ -57,7 +80,53 @@ public class FacilityDayController : MonoBehaviour
         _sanity.Refill();
         _bag.Clear();
         _lastDrawn = null;
+        _inventory.Reset(config.ProductCatalog);
         StartDay(1);
+    }
+
+    public bool TrySpend(int amount)
+    {
+        if (!_dayRunning || amount < 0 || _money < amount) return false;
+
+        _money -= amount;
+        PublishStats();
+        return true;
+    }
+
+    public bool TryOrderProduct(SO_ProductData product)
+    {
+        if (product == null || !_dayRunning) return false;
+
+        int cost = product.OrderPackCost;
+        if (!TrySpend(cost))
+        {
+            int missing = cost - _money;
+            EventBus.Publish(new FacilityMessageEvent(
+                "Yetersiz bakiye! " + product.ProductName + " paketi " + cost + " TL (Eksik: " + missing + " TL)"));
+            return false;
+        }
+
+        _inventory.AddPendingOrder(product, product.OrderPackSize);
+        PublishInventory();
+        EventBus.Publish(new FacilityMessageEvent(
+            product.ProductName + " sipariş edildi (+" + product.OrderPackSize + " yarın gelecek, -" + cost + " TL)"));
+        return true;
+    }
+
+    public void SetProductPrice(SO_ProductData product, int newPrice)
+    {
+        if (product == null) return;
+
+        _inventory.SetPrice(product, newPrice);
+        PublishInventory();
+    }
+
+    public bool TryConsumeProduct(SO_ProductData product)
+    {
+        if (!_inventory.TryConsume(product)) return false;
+
+        PublishInventory();
+        return true;
     }
 
     /// <summary>Zil calindiginda siradaki ziyaretciyi verir. Gunun kontenjani dolduysa false.</summary>
@@ -77,9 +146,33 @@ public class FacilityDayController : MonoBehaviour
         _earnedToday = 0;
         _toCall = _remaining = config.VisitorCount(day);
         _dayRunning = true;
+
+        if (day > 1)
+        {
+            _inventory.RollDailyMarket(config.MinMarketMultiplier, config.MaxMarketMultiplier);
+        }
+
+        int delivered = _inventory.DeliverPendingOrders();
+
         flow.ResetFlow();
         PublishStats();
-        EventBus.Publish(new FacilityMessageEvent("Gün " + day + " başladı. Ziyaretçi çağırmak için zili çal."));
+        PublishInventory();
+
+        string message = "Gün " + day + " başladı.";
+        if (day > 1)
+        {
+            int percent = Mathf.RoundToInt((_inventory.DailyMarketMultiplier - 1f) * 100f);
+            string marketText = percent > 0 ? "+" + percent + "%" : percent < 0 ? percent + "%" : "Normal";
+            message += " Piyasa: " + marketText + ".";
+        }
+
+        if (delivered > 0)
+        {
+            message += " Siparişin ulaştı (+" + delivered + " ürün).";
+        }
+
+        message += " Ziyaretçi çağırmak için zili çal.";
+        EventBus.Publish(new FacilityMessageEvent(message));
     }
 
     private void OnVisitorResolved(VisitorResolvedEvent e)
@@ -88,21 +181,51 @@ public class FacilityDayController : MonoBehaviour
 
         _remaining--;
         string result;
-        if (e.IsCorrect)
+        string response;
+
+        if (e.PriceRejected)
         {
-            _money += e.Visitor.Reward;
-            _earnedToday += e.Visitor.Reward;
+            _sanity.DecreaseSanity(e.Visitor.SanityPenalty);
+            result = "Fiyat çok pahalı, -" + e.Visitor.SanityPenalty + " akıl sağlığı";
+            response = "Bu fiyat çok pahalı, almıyorum.";
+        }
+        else if (e.IsCorrect)
+        {
+            bool isProductSale = e.Decision == VisitorDecision.Help &&
+                                 e.Visitor.RequestType == VisitorRequestType.Product &&
+                                 e.Visitor.RequestedProduct != null;
+            int earned = isProductSale ? _inventory.GetPrice(e.Visitor.RequestedProduct) : e.Visitor.Reward;
+
+            _money += earned;
+            _earnedToday += earned;
             _sanity.IncreaseSanity(config.CorrectSanityGain);
-            result = "Doğru karar, +" + e.Visitor.Reward + " TL, +" + config.CorrectSanityGain + " akıl sağlığı";
+            result = "Doğru karar, +" + earned + " TL, +" + config.CorrectSanityGain + " akıl sağlığı";
+            response = e.Decision == VisitorDecision.Help ? e.Visitor.HelpResponse : e.Visitor.RejectResponse;
         }
         else
         {
             _sanity.DecreaseSanity(e.Visitor.SanityPenalty);
-            result = (e.Visitor.IsAnomaly ? "O bir insan değildi" : "Yanlış karar") +
-                     ", -" + e.Visitor.SanityPenalty + " akıl sağlığı";
+            string reason;
+            if (e.WrongProduct)
+            {
+                reason = e.Visitor.IsAnomaly ? "O bir insan değildi (yanlış ürün)" : "Yanlış ürün";
+            }
+            else
+            {
+                reason = e.Visitor.IsAnomaly ? "O bir insan değildi" : "Yanlış karar";
+            }
+            result = reason + ", -" + e.Visitor.SanityPenalty + " akıl sağlığı";
+
+            if (e.WrongProduct && !string.IsNullOrEmpty(e.Visitor.WrongProductLine))
+            {
+                response = e.Visitor.WrongProductLine;
+            }
+            else
+            {
+                response = e.Decision == VisitorDecision.Help ? e.Visitor.HelpResponse : e.Visitor.RejectResponse;
+            }
         }
 
-        string response = e.Decision == VisitorDecision.Help ? e.Visitor.HelpResponse : e.Visitor.RejectResponse;
         EventBus.Publish(new FacilityMessageEvent(e.Visitor.PatientName + "\n" + response + "\n" + result));
         PublishStats();
 
@@ -164,5 +287,10 @@ public class FacilityDayController : MonoBehaviour
             MaxSanity = _sanity.MaxSanity,
             RemainingVisitors = _remaining
         });
+    }
+
+    private static void PublishInventory()
+    {
+        EventBus.Publish(new InventoryChangedEvent());
     }
 }

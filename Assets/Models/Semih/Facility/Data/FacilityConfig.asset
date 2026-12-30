@@ -32,3 +32,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: efcc0c83e83986c43b4d7622d11e5d64, type: 2}
   - {fileID: 11400000, guid: 32bc716b19bf03e4cbafd4c52e74075b, type: 2}
   - {fileID: 11400000, guid: b4d556b8e844fa74280a03083e51de1e, type: 2}
+  minMarketMultiplier: 0.85
+  maxMarketMultiplier: 1.3
+  productCatalog:
+  - {fileID: 11400000, guid: 88b25265289a36a43bd175e2c858724d, type: 2}
+  - {fileID: 11400000, guid: c7f0736102eaef14ab45c60c09af6f12, type: 2}
+  - {fileID: 11400000, guid: 50705cc0d5d87784d8b48da89518268a, type: 2}
+  - {fileID: 11400000, guid: 622555f925faf9d4dbc13b75a991b9f0, type: 2}
+  - {fileID: 11400000, guid: fd675f39f380af646a6618e1d92a9159, type: 2}
+  - {fileID: 11400000, guid: 4d90299b0fb477348bb6e14e6bfa24a7, type: 2}

@@ -105,7 +105,7 @@ public class FacilityHUD : MonoBehaviour
 
         if (held is ProductItem)
         {
-            if (hit.collider.GetComponentInParent<VisitorNPC>() != null) return "E - Ürünü ver";
+            if (hit.collider.GetComponentInParent<IProductReceiver>() != null) return "E - Ürünü ver";
             return hit.collider.GetComponentInParent<ProductShelf>() != null ? "E - Rafa geri koy" : "";
         }
 
@@ -118,11 +118,25 @@ public class FacilityHUD : MonoBehaviour
         {
             case Bell _: return "E - Zili çal";
             case VisitorNPC visitor: return visitor.Data != null ? "E - Konuş: " + visitor.Data.PatientName : "";
-            case ProductItem product: return product.Data != null ? "E - Al: " + product.Data.ProductName : "";
+            case ProductItem product: return FormatProductPrompt(product.Data);
             case Thermometer _: return "E - Termometre";
             case PulseTablet _: return "E - Nabız tableti";
             case FatihMonitor _: return "E - Ziyaretçi kaydı";
             default: return "";
         }
+    }
+
+    private static string FormatProductPrompt(SO_ProductData data)
+    {
+        if (data == null) return "";
+
+        FacilityDayController day = FacilityDayController.Instance;
+        if (day == null) return "E - Al: " + data.ProductName;
+
+        int stock = day.Inventory.GetStock(data);
+        if (stock <= 0) return data.ProductName + " (Stok tükendi)";
+
+        int price = day.Inventory.GetPrice(data);
+        return "E - Al: " + data.ProductName + " (" + stock + " adet | " + price + " TL)";
     }
 }

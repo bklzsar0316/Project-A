@@ -15,3 +15,8 @@ MonoBehaviour:
   productName: Multivitamin
   category: 0
   icon: {fileID: 21300000, guid: ef60d0998b3fed246a2bda1b527f5a3a, type: 3}
+  unitCost: 8
+  suggestedPrice: 14
+  maxPriceMultiplier: 1.6
+  startingStock: 3
+  orderPackSize: 5

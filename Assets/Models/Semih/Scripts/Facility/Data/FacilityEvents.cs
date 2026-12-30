@@ -25,6 +25,13 @@ public struct VisitorResolvedEvent
     public SO_VisitorData Visitor;
     public VisitorDecision Decision;
     public bool IsCorrect;
+    public bool WrongProduct;
+    public bool PriceRejected;
+}
+
+/// <summary>Stok, bekleyen siparis, satis fiyati veya gunluk piyasa degistiginde yayinlanir.</summary>
+public struct InventoryChangedEvent
+{
 }
 
 /// <summary>Ekranda kisa sure gorunecek bilgi satiri.</summary>

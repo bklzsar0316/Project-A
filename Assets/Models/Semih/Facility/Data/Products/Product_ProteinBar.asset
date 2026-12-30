@@ -15,3 +15,8 @@ MonoBehaviour:
   productName: Protein Bar
   category: 1
   icon: {fileID: 21300000, guid: b0beecd8aefdc6b4f8b69704fb55f29c, type: 3}
+  unitCost: 5
+  suggestedPrice: 9
+  maxPriceMultiplier: 1.6
+  startingStock: 4
+  orderPackSize: 6

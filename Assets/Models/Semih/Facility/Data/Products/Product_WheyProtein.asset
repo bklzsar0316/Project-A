@@ -15,3 +15,8 @@ MonoBehaviour:
   productName: Protein Tozu
   category: 1
   icon: {fileID: 21300000, guid: 7719c423591b33b46a6eaab830db952a, type: 3}
+  unitCost: 12
+  suggestedPrice: 20
+  maxPriceMultiplier: 1.6
+  startingStock: 2
+  orderPackSize: 4

@@ -7,7 +7,7 @@ using UnityEngine;
 /// Bu bilesen prefabda PatientNPC'den ONCE durmalidir: PlayerInteractor ilk IInteractable'i kullanir.
 /// Yurumeyi PatientWalker yapar.
 /// </summary>
-public class VisitorNPC : MonoBehaviour, IInteractable
+public class VisitorNPC : MonoBehaviour, IInteractable, IProductReceiver
 {
     [SerializeField] private PatientNPC patient;
     [SerializeField] private PatientWalker walker;
@@ -54,6 +54,11 @@ public class VisitorNPC : MonoBehaviour, IInteractable
     public void Interact()
     {
         if (_flow != null) _flow.TalkTo(this);
+    }
+
+    public bool TryReceiveProduct(SO_ProductData product)
+    {
+        return _flow != null && _flow.TryDeliver(this, product);
     }
 
     public void Walk(Transform[] path, bool reverse, Action onArrived)

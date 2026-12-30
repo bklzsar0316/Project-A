@@ -7,6 +7,7 @@ public class VisitorTerminalUI : MonoBehaviour
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text requestText;
     [SerializeField] private TMP_Text noteText;
+    [SerializeField] private VisitorFlowController flow;
 
     private void Awake()
     {
@@ -16,6 +17,8 @@ public class VisitorTerminalUI : MonoBehaviour
     private void OnEnable()
     {
         EventBus.Subscribe<CurrentVisitorChangedEvent>(OnVisitorChanged);
+        if (flow == null) flow = FindAnyObjectByType<VisitorFlowController>();
+        Show(flow != null ? flow.ActiveVisitorData : null);
     }
 
     private void OnDisable()
