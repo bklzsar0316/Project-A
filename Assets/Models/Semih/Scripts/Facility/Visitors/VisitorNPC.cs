@@ -1,12 +1,11 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
 /// Penceredeki ziyaretci. Ayni nesnedeki PatientNPC yalnizca termometre ve tabletin okudugu oturumu tasir.
 /// Bu bilesen prefabda PatientNPC'den ONCE durmalidir: PlayerInteractor ilk IInteractable'i kullanir.
-/// Yurumeyi PatientWalker yapar; yol, her parcasi 1,5 m'den uzun duz cizgilerden olusur.
+/// Yurumeyi PatientWalker yapar.
 /// </summary>
 public class VisitorNPC : MonoBehaviour, IInteractable
 {
@@ -59,37 +58,18 @@ public class VisitorNPC : MonoBehaviour, IInteractable
 
     public void Walk(Transform[] path, bool reverse, Action onArrived)
     {
-        StopAllCoroutines();
-        StartCoroutine(WalkRoutine(path, reverse, onArrived));
+        walker.WalkPath(path, reverse, () =>
+        {
+            body.transform.localPosition = _bodyPosition;
+            onArrived?.Invoke();
+        });
     }
 
-    private IEnumerator WalkRoutine(Transform[] path, bool reverse, Action onArrived)
+    private void Update()
     {
-        for (int i = 1; i < path.Length; i++)
-        {
-            Transform target = path[reverse ? path.Length - 1 - i : i];
-            Vector3 direction = target.position - transform.position;
-            direction.y = 0f;
-            bool last = i == path.Length - 1;
-            Quaternion rotation = last || direction.sqrMagnitude < 0.001f
-                ? target.rotation
-                : Quaternion.LookRotation(direction);
+        if (walker == null || !walker.IsWalking) return;
 
-            // PatientWalker bu sicramayi LateUpdate'te yakalayip yurumeye cevirir.
-            transform.SetPositionAndRotation(target.position, rotation);
-            // Cagri kare dongusunun disindan geldiyse LateUpdate henuz calismamis olabilir; bir kare daha bekle.
-            yield return null;
-            if (!walker.IsWalking) yield return null;
-
-            while (walker.IsWalking)
-            {
-                float bob = Mathf.Abs(Mathf.Sin(Time.time * bobSpeed)) * bobHeight;
-                body.transform.localPosition = _bodyPosition + Vector3.up * bob;
-                yield return null;
-            }
-        }
-
-        body.transform.localPosition = _bodyPosition;
-        onArrived?.Invoke();
+        float bob = Mathf.Abs(Mathf.Sin(Time.time * bobSpeed)) * bobHeight;
+        body.transform.localPosition = _bodyPosition + Vector3.up * bob;
     }
 }

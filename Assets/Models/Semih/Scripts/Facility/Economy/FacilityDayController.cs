@@ -14,7 +14,7 @@ public class FacilityDayController : MonoBehaviour
     [SerializeField, Min(0f)] private float summaryDelay = 2.5f;
 
     private readonly List<SO_VisitorData> _bag = new List<SO_VisitorData>();
-    private FacilitySanity _sanity;
+    private Sanity _sanity;
     private SO_VisitorData _lastDrawn;
     private int _day;
     private int _money;
@@ -26,7 +26,7 @@ public class FacilityDayController : MonoBehaviour
     public int Day => _day;
     public int Money => _money;
     public int Remaining => _remaining;
-    public float SanityRatio => _sanity == null || _sanity.Max <= 0f ? 1f : _sanity.Current / _sanity.Max;
+    public float SanityRatio => _sanity == null || _sanity.MaxSanity <= 0f ? 1f : _sanity.CurrentSanity / _sanity.MaxSanity;
 
     private void OnEnable()
     {
@@ -47,7 +47,7 @@ public class FacilityDayController : MonoBehaviour
             return;
         }
 
-        _sanity = new FacilitySanity(PlayerStats.Instance.Sanity);
+        _sanity = PlayerStats.Instance.Sanity;
         StartNewGame();
     }
 
@@ -92,12 +92,12 @@ public class FacilityDayController : MonoBehaviour
         {
             _money += e.Visitor.Reward;
             _earnedToday += e.Visitor.Reward;
-            _sanity.Increase(config.CorrectSanityGain);
+            _sanity.IncreaseSanity(config.CorrectSanityGain);
             result = "Doğru karar, +" + e.Visitor.Reward + " TL, +" + config.CorrectSanityGain + " akıl sağlığı";
         }
         else
         {
-            _sanity.Decrease(e.Visitor.SanityPenalty);
+            _sanity.DecreaseSanity(e.Visitor.SanityPenalty);
             result = (e.Visitor.IsAnomaly ? "O bir insan değildi" : "Yanlış karar") +
                      ", -" + e.Visitor.SanityPenalty + " akıl sağlığı";
         }
@@ -123,7 +123,7 @@ public class FacilityDayController : MonoBehaviour
         if (_sanity.IsEmpty)
         {
             summaryUI.Show("OYUN BİTTİ", "Akıl sağlığın tükendi.", _earnedToday, null, _money,
-                _sanity.Current, _sanity.Max, "Yeniden başlat", StartNewGame);
+                _sanity.CurrentSanity, _sanity.MaxSanity, "Yeniden başlat", StartNewGame);
             yield break;
         }
 
@@ -131,14 +131,14 @@ public class FacilityDayController : MonoBehaviour
         if (_money < rent)
         {
             summaryUI.Show("OYUN BİTTİ", "Kirayı ödeyemedin. Eksik: " + (rent - _money) + " TL", _earnedToday, rent, _money,
-                _sanity.Current, _sanity.Max, "Yeniden başlat", StartNewGame);
+                _sanity.CurrentSanity, _sanity.MaxSanity, "Yeniden başlat", StartNewGame);
             yield break;
         }
 
         _money -= rent;
         PublishStats();
         summaryUI.Show("GÜN " + _day + " SONU", "Kira ödendi.", _earnedToday, rent, _money,
-            _sanity.Current, _sanity.Max, "Sonraki gün", () => StartDay(_day + 1));
+            _sanity.CurrentSanity, _sanity.MaxSanity, "Sonraki gün", () => StartDay(_day + 1));
     }
 
     /// <summary>Havuz bitene kadar kimse tekrarlanmaz; havuz yenilenince ayni kisi art arda gelmez.</summary>
@@ -160,8 +160,8 @@ public class FacilityDayController : MonoBehaviour
         {
             Day = _day,
             Money = _money,
-            Sanity = _sanity.Current,
-            MaxSanity = _sanity.Max,
+            Sanity = _sanity.CurrentSanity,
+            MaxSanity = _sanity.MaxSanity,
             RemainingVisitors = _remaining
         });
     }

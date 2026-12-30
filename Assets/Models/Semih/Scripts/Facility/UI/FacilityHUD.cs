@@ -1,3 +1,4 @@
+using Player;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,6 +21,7 @@ public class FacilityHUD : MonoBehaviour
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private GameObject crosshair;
     [SerializeField] private Camera playerCam;
+    [SerializeField] private PlayerInteractor interactor;
     [SerializeField] private float rayDistance = 4f;
     [SerializeField] private float messageDuration = 6f;
 
@@ -32,6 +34,11 @@ public class FacilityHUD : MonoBehaviour
         messagePanel.SetActive(false);
         orderPanel.SetActive(false);
         promptText.text = _prompt = "";
+    }
+
+    private void Start()
+    {
+        if (interactor == null) interactor = FindAnyObjectByType<PlayerInteractor>();
     }
 
     private void OnEnable()
@@ -94,14 +101,15 @@ public class FacilityHUD : MonoBehaviour
         Ray ray = playerCam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if (!Physics.Raycast(ray, out RaycastHit hit, rayDistance)) return "";
 
-        if (ProductItem.Held != null)
+        IInteractable held = interactor != null ? interactor.HeldItem : null;
+
+        if (held is ProductItem)
         {
             if (hit.collider.GetComponentInParent<VisitorNPC>() != null) return "E - Ürünü ver";
             return hit.collider.GetComponentInParent<ProductShelf>() != null ? "E - Rafa geri koy" : "";
         }
 
-        // Elde termometre ya da tablet varken E yalnizca tezgaha birakir.
-        if (playerCam.GetComponentInChildren<Thermometer>() != null || playerCam.GetComponentInChildren<PulseTablet>() != null)
+        if (held is Thermometer || held is PulseTablet)
         {
             return hit.collider.CompareTag("Counter") ? "E - Tezgâha bırak" : "";
         }
@@ -109,8 +117,8 @@ public class FacilityHUD : MonoBehaviour
         switch (hit.collider.GetComponentInParent<IInteractable>())
         {
             case Bell _: return "E - Zili çal";
-            case VisitorNPC visitor: return "E - Konuş: " + visitor.Data.PatientName;
-            case ProductItem product: return "E - Al: " + product.Data.ProductName;
+            case VisitorNPC visitor: return visitor.Data != null ? "E - Konuş: " + visitor.Data.PatientName : "";
+            case ProductItem product: return product.Data != null ? "E - Al: " + product.Data.ProductName : "";
             case Thermometer _: return "E - Termometre";
             case PulseTablet _: return "E - Nabız tableti";
             case FatihMonitor _: return "E - Ziyaretçi kaydı";

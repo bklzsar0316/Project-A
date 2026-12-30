@@ -47285,6 +47285,7 @@ MonoBehaviour:
   promptText: {fileID: 198343655}
   crosshair: {fileID: 2070458415}
   playerCam: {fileID: 505930655}
+  interactor: {fileID: 675015554}
   rayDistance: 4
   messageDuration: 6
 --- !u!114 &1591138777

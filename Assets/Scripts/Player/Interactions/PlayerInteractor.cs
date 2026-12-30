@@ -1,4 +1,4 @@
-
+using System;
 using UnityEngine;
 
 namespace Player
@@ -9,6 +9,9 @@ namespace Player
         [SerializeField] private float rayDistance;
 
         private IInteractable _heldItem;
+
+        public IInteractable HeldItem => _heldItem;
+        public event Action<IInteractable> Interacted;
 
         private void OnEnable()
         {
@@ -27,7 +30,9 @@ namespace Player
         {
             if (_heldItem != null)
             {
-                _heldItem.Interact();
+                IInteractable target = _heldItem;
+                target.Interact();
+                Interacted?.Invoke(target);
                 return;
             }
 
@@ -46,6 +51,7 @@ namespace Player
                     if (interactable != null)
                     {
                         interactable.Interact();
+                        Interacted?.Invoke(interactable);
                     }
                 }
             }

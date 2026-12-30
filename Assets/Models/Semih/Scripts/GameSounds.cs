@@ -1,13 +1,11 @@
 using System.Collections.Generic;
-using System.Reflection;
 using Player;
 using UnityEngine;
 
 /// <summary>
-/// Oyun seslerini programcinin betiklerine dokunmadan, disaridan dinleyerek calar (2D).
+/// Oyun seslerini (2D) olaylari dinleyerek calar:
 /// - Zil: EventBus BellRingEvent.
-/// - Etkilesim: InputController.InteractPressed; PlayerInteractor ile ayni isinla bir IInteractable
-///   bulunursa ya da elde tutulan bir nesne varsa calar.
+/// - Etkilesim: PlayerInteractor.Interacted olayi.
 /// - Monitor: FPCameraController.CurrentMode Gameplay'den monitore gecince calar.
 /// - Adim: PlayerController Rigidbody yatay hizi ve yere degme durumuna gore stepInterval aralikla.
 /// </summary>
@@ -40,11 +38,8 @@ public class GameSounds : MonoBehaviour
     private CapsuleCollider _playerCapsule;
     private PlayerInteractor _interactor;
     private FPCameraController _cameraController;
-    private InputController _input;
     private readonly HashSet<Collider> _playerColliders = new HashSet<Collider>();
 
-    private FieldInfo _camField, _rayDistanceField, _heldItemField;
-    private bool _heldLastFrame;
     private CameraMode _lastMode = CameraMode.Gameplay;
     private float _stepTimer;
     private bool _wasWalking;
@@ -60,12 +55,14 @@ public class GameSounds : MonoBehaviour
     private void OnEnable()
     {
         EventBus.Subscribe<BellRingEvent>(OnBellRing);
+        if (_interactor == null) _interactor = FindAnyObjectByType<PlayerInteractor>();
+        if (_interactor != null) _interactor.Interacted += OnInteracted;
     }
 
     private void OnDisable()
     {
         EventBus.UnSubscribe<BellRingEvent>(OnBellRing);
-        if (_input != null) _input.InteractPressed -= OnInteractPressed;
+        if (_interactor != null) _interactor.Interacted -= OnInteracted;
     }
 
     private void Start()
@@ -78,21 +75,15 @@ public class GameSounds : MonoBehaviour
             foreach (var c in _player.GetComponentsInChildren<Collider>(true)) _playerColliders.Add(c);
         }
 
-        _interactor = FindAnyObjectByType<PlayerInteractor>();
-        if (_interactor != null)
+        if (_interactor == null)
         {
-            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-            _camField = typeof(PlayerInteractor).GetField("cam", flags);
-            _rayDistanceField = typeof(PlayerInteractor).GetField("rayDistance", flags);
-            _heldItemField = typeof(PlayerInteractor).GetField("_heldItem", flags);
+            _interactor = FindAnyObjectByType<PlayerInteractor>();
+            if (_interactor != null) _interactor.Interacted += OnInteracted;
+            else Debug.LogWarning("[GameSounds] PlayerInteractor bulunamadi, etkilesim sesi baglanamadi.");
         }
 
         _cameraController = FindAnyObjectByType<FPCameraController>();
         if (_cameraController != null) _lastMode = _cameraController.CurrentMode;
-
-        _input = InputController.Instance;
-        if (_input != null) _input.InteractPressed += OnInteractPressed;
-        else Debug.LogWarning("[GameSounds] InputController.Instance bulunamadi, etkilesim sesi baglanamadi.");
     }
 
     private void Update()
@@ -109,36 +100,14 @@ public class GameSounds : MonoBehaviour
         UpdateFootsteps(Time.deltaTime);
     }
 
-    private void LateUpdate()
-    {
-        _heldLastFrame = IsHolding();
-    }
-
     private void OnBellRing(BellRingEvent e)
     {
         Play(bellClip, bellVolume);
     }
 
-    private void OnInteractPressed()
+    private void OnInteracted(IInteractable target)
     {
-        if (_heldLastFrame || IsHolding() || LookingAtInteractable())
-            Play(interactClip, interactVolume);
-    }
-
-    private bool IsHolding()
-    {
-        return _interactor != null && _heldItemField != null && _heldItemField.GetValue(_interactor) != null;
-    }
-
-    private bool LookingAtInteractable()
-    {
-        if (_interactor == null || _camField == null || _rayDistanceField == null) return false;
-        var cam = _camField.GetValue(_interactor) as Camera;
-        if (cam == null) return false;
-        float distance = (float)_rayDistanceField.GetValue(_interactor);
-        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        return Physics.Raycast(ray, out RaycastHit hit, distance) &&
-               hit.collider.GetComponentInParent<IInteractable>() != null;
+        Play(interactClip, interactVolume);
     }
 
     private void UpdateFootsteps(float dt)

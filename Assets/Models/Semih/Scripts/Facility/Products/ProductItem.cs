@@ -18,15 +18,9 @@ public class ProductItem : MonoBehaviour, IInteractable
     private Transform _shelfParent;
     private Vector3 _shelfPosition;
     private Quaternion _shelfRotation;
+    private bool _isHeld;
 
-    public static ProductItem Held { get; private set; }
     public SO_ProductData Data => data;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics()
-    {
-        Held = null;
-    }
 
     private void Awake()
     {
@@ -37,7 +31,7 @@ public class ProductItem : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (Held == this) Use();
+        if (_isHeld) Use();
         else PickUp();
     }
 
@@ -45,7 +39,7 @@ public class ProductItem : MonoBehaviour, IInteractable
     {
         if (!interactor.TryHold(this)) return;
 
-        Held = this;
+        _isHeld = true;
         itemCollider.enabled = false;
         transform.SetParent(holdPoint, false);
         transform.localPosition = Vector3.zero;
@@ -80,14 +74,14 @@ public class ProductItem : MonoBehaviour, IInteractable
         transform.localPosition = _shelfPosition;
         transform.localRotation = _shelfRotation;
         itemCollider.enabled = true;
-        Held = null;
+        _isHeld = false;
         interactor.ReleaseHeld(this);
     }
 
     private void OnDestroy()
     {
-        if (Held != this) return;
-        Held = null;
+        if (!_isHeld) return;
+        _isHeld = false;
         if (interactor != null) interactor.ReleaseHeld(this);
     }
 }

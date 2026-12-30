@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Zil -> ziyaretci gelir -> konusma -> karar -> (urunse teslim) -> sonuc -> ziyaretci cikar.
-/// Programcinin PatientSequenceController'inin yerine gecer, ona dokunmaz.
+/// Yardim tesisinin ana ziyaretci akisini yonetir.
 /// </summary>
 public class VisitorFlowController : MonoBehaviour
 {
@@ -18,7 +18,7 @@ public class VisitorFlowController : MonoBehaviour
     [SerializeField] private FacilityDayController day;
     [SerializeField] private VisitorNPC visitorPrefab;
     [SerializeField] private VisitorDialogueUI dialogueUI;
-    [Tooltip("Ilk nokta giris, son nokta pencere onu. Her parca 1,5 m'den uzun olmali.")]
+    [Tooltip("Ilk nokta giris, son nokta pencere onu.")]
     [SerializeField] private Transform[] path;
 
     private readonly List<VisitorNPC> _leaving = new List<VisitorNPC>();
