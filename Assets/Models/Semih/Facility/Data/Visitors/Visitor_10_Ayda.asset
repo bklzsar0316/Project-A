@@ -47,10 +47,13 @@ MonoBehaviour:
   - text: "Kalemin ucunu suyla y\u0131ka, temass\u0131zl\u0131k gider."
     isCorrect: 0
     response: "Elektronik kalemi suyla m\u0131 y\u0131kayay\u0131m? Daha beter bozuldu!"
-  - text: "S\xFCr\xFCc\xFCy\xFC yeniden kurup kalem ucunu ve USB ba\u011Flant\u0131s\u0131n\u0131 kontrol edelim."
+  - text: "S\xFCr\xFCc\xFCy\xFC yeniden kurup kalem ucunu ve USB ba\u011Flant\u0131s\u0131n\u0131
+      kontrol edelim."
     isCorrect: 1
-    response: "\xC7al\u0131\u015Ft\u0131, te\u015Fekk\xFCr ederim! Sana komik bir \u015Fey \xE7izece\u011Fim."
+    response: "\xC7al\u0131\u015Ft\u0131, te\u015Fekk\xFCr ederim! Sana komik bir
+      \u015Fey \xE7izece\u011Fim."
   - text: "Tableti kapat a\xE7, d\xFCzelmezse \xE7izimi b\u0131rak."
     isCorrect: 0
-    response: "Yar\u0131na yeti\u015Fmesi laz\u0131m dedim, hi\xE7 yard\u0131mc\u0131 olmad\u0131n."
+    response: "Yar\u0131na yeti\u015Fmesi laz\u0131m dedim, hi\xE7 yard\u0131mc\u0131
+      olmad\u0131n."
   bodyMesh: {fileID: 4300000, guid: 16348dc5f3c24f4448a2d760a198132a, type: 2}
